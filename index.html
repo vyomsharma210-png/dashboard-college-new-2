@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>eSIM Analytics Dashboard</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                eS
+            </div>
+
+            <div>
+
+                <h2>eSIM Analytics</h2>
+
+                <span>Sales Intelligence</span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#dashboard"
+               class="nav-link active">
+
+                <span>▦</span>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="#products"
+               class="nav-link">
+
+                <span>▣</span>
+
+                Products
+
+            </a>
+
+
+            <a href="#orders"
+               class="nav-link">
+
+                <span>◈</span>
+
+                Orders
+
+            </a>
+
+
+            <a href="#destinations"
+               class="nav-link">
+
+                <span>◎</span>
+
+                Destinations
+
+            </a>
+
+
+            <a href="#users"
+               class="nav-link">
+
+                <span>♙</span>
+
+                Customers
+
+            </a>
+
+
+            <a href="#analytics"
+               class="nav-link">
+
+                <span>◉</span>
+
+                Analytics
+
+            </a>
+
+
+            <a href="#reports"
+               class="nav-link">
+
+                <span>▤</span>
+
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system">
+
+                <span class="online"></span>
+
+                <div>
+
+                    <strong>System Online</strong>
+
+                    <small>Database connected</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="profile-img">
+                    VS
+                </div>
+
+                <div>
+
+                    <strong>Vyom Sharma</strong>
+
+                    <small>Admin</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <p class="breadcrumb">
+                    Analytics / Dashboard
+                </p>
+
+                <h1>
+                    eSIM Sales Dashboard
+                </h1>
+
+                <p class="subtitle">
+                    Product, order and destination analytics
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="theme-btn"
+                    onclick="toggleTheme()">
+
+                    ◐
+
+                </button>
+
+
+                <button
+                    class="notification-btn">
+
+                    🔔
+
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- FILTER BAR -->
+
+        <section class="filters">
+
+            <div class="filter-heading">
+
+                <span>▣</span>
+
+                Date Range
+
+            </div>
+
+
+            <button
+                class="filter active"
+                onclick="filterData('all',this)">
+
+                All Time
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="filterData('7',this)">
+
+                Last 7 Days
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="filterData('30',this)">
+
+                Last 30 Days
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="filterData('90',this)">
+
+                Last 90 Days
+
+            </button>
+
+
+            <button
+                class="filter"
+                onclick="openDatePicker()">
+
+                Custom 📅
+
+            </button>
+
+
+            <button
+                class="export-btn"
+                onclick="exportCSV()">
+
+                ↓ Export CSV
+
+            </button>
+
+        </section>
+
+
+
+        <!-- STATUS -->
+
+        <section class="status-bar">
+
+            <div>
+
+                <span class="live"></span>
+
+                <strong>Live Analytics</strong>
+
+            </div>
+
+
+            <div>
+
+                Products
+
+                <strong>1,400+</strong>
+
+            </div>
+
+
+            <div>
+
+                Orders
+
+                <strong>Active</strong>
+
+            </div>
+
+
+            <div>
+
+                Database
+
+                <strong class="green">
+                    Connected
+                </strong>
+
+            </div>
+
+
+            <button onclick="refreshDashboard()">
+
+                ↻ Refresh
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ================= KPI ================= -->
+
+        <section class="kpi-grid">
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-head">
+
+                    <span>
+                        Total Products
+                    </span>
+
+                    <div class="kpi-icon blue">
+                        ▣
+                    </div>
+
+                </div>
+
+                <h2 id="totalProducts">
+                    1,400+
+                </h2>
+
+                <p class="positive">
+                    ↑ Product catalog
+                </p>
+
+            </div>
+
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-head">
+
+                    <span>
+                        Total Orders
+                    </span>
+
+                    <div class="kpi-icon purple">
+                        ◈
+                    </div>
+
+                </div>
+
+                <h2 id="totalOrders">
+                    8,420
+                </h2>
+
+                <p class="positive">
+                    ↑ 14.8% vs previous
+                </p>
+
+            </div>
+
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-head">
+
+                    <span>
+                        Total Revenue
+                    </span>
+
+                    <div class="kpi-icon green">
+                        ₹
+                    </div>
+
+                </div>
+
+                <h2 id="totalRevenue">
+                    ₹48.6L
+                </h2>
+
+                <p class="positive">
+                    ↑ 18.2% revenue
+                </p>
+
+            </div>
+
+
+
+            <div class="kpi-card">
+
+                <div class="kpi-head">
+
+                    <span>
+                        Average Order
+                    </span>
+
+                    <div class="kpi-icon orange">
+                        ₹
+                    </div>
+
+                </div>
+
+                <h2 id="averageOrder">
+                    ₹577
+                </h2>
+
+                <p>
+                    Average order value
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SECONDARY KPI -->
+
+        <section class="mini-grid">
+
+            <div class="mini-card">
+
+                <span>
+                    eSIM Products
+                </span>
+
+                <strong>
+                    72%
+                </strong>
+
+                <small>
+                    Of product catalog
+                </small>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>
+                    Plastic SIM
+                </span>
+
+                <strong>
+                    28%
+                </strong>
+
+                <small>
+                    Of product catalog
+                </small>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>
+                    Avg Validity
+                </span>
+
+                <strong>
+                    15 Days
+                </strong>
+
+                <small>
+                    Across products
+                </small>
+
+            </div>
+
+
+            <div class="mini-card">
+
+                <span>
+                    Active Destinations
+                </span>
+
+                <strong>
+                    150+
+                </strong>
+
+                <small>
+                    Global coverage
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section id="analytics">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span>
+                        SALES ANALYTICS
+                    </span>
+
+                    <h2>
+                        Revenue & Order Analytics
+                    </h2>
+
+                </div>
+
+
+                <div class="tabs">
+
+                    <button
+                        class="tab active"
+                        onclick="changeChart('revenue',this)">
+
+                        Revenue
+
+                    </button>
+
+
+                    <button
+                        class="tab"
+                        onclick="changeChart('orders',this)">
+
+                        Orders
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="chart-grid">
+
+
+                <!-- REVENUE -->
+
+                <div class="chart-card large">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Revenue Trend
+                            </h3>
+
+                            <p>
+                                Monthly revenue performance
+                            </p>
+
+                        </div>
+
+                        <span>
+                            •••
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="revenueChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRODUCT TYPE -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                SIM Type
+                            </h3>
+
+                            <p>
+                                Product distribution
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="simChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SECOND CHART ROW -->
+
+            <div class="chart-grid">
+
+
+                <!-- DESTINATIONS -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Top Destinations
+                            </h3>
+
+                            <p>
+                                Popular destinations by orders
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="destinationChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- VALIDITY -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Product Validity
+                            </h3>
+
+                            <p>
+                                Products by validity period
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="validityChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- THIRD ROW -->
+
+            <div class="chart-grid">
+
+
+                <!-- DATA LIMIT -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Data Packages
+                            </h3>
+
+                            <p>
+                                Data limit distribution
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="dataChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRICE -->
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Price Distribution
+                            </h3>
+
+                            <p>
+                                Product price ranges
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <canvas
+                            id="priceChart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PRODUCTS ================= -->
+
+        <section id="products"
+                 class="table-section">
+
+
+            <div class="section-title">
+
+                <div>
+
+                    <span>
+                        PRODUCT CATALOG
+                    </span>
+
+                    <h2>
+                        Popular eSIM Products
+                    </h2>
+
+                </div>
+
+
+                <div class="table-tools">
+
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Search product..."
+                        onkeyup="searchProducts()">
+
+
+                    <button
+                        onclick="exportCSV()">
+
+                        Export
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="table-wrapper">
+
+                <table id="productTable">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            Product ID
+                        </th>
+
+                        <th>
+                            Product Name
+                        </th>
+
+                        <th>
+                            SIM Mode
+                        </th>
+
+                        <th>
+                            Data
+                        </th>
+
+                        <th>
+                            Validity
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                        <th>
+                            Destination
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    <tr>
+
+                        <td>
+                            1001
+                        </td>
+
+                        <td>
+                            eSIM - Singapore,
+                            Malaysia -
+                            1 GB/Day
+                        </td>
+
+                        <td>
+                            <span class="badge esim">
+                                eSIM
+                            </span>
+                        </td>
+
+                        <td>
+                            1 GB/day
+                        </td>
+
+                        <td>
+                            5 Days
+                        </td>
+
+                        <td>
+                            ₹507.63
+                        </td>
+
+                        <td>
+                            SGP, MYS
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td>
+                            1002
+                        </td>
+
+                        <td>
+                            Plastic SIM -
+                            HongKong, Macau
+                        </td>
+
+                        <td>
+                            <span class="badge plastic">
+                                Plastic SIM
+                            </span>
+                        </td>
+
+                        <td>
+                            1 GB/day
+                        </td>
+
+                        <td>
+                            7 Days
+                        </td>
+
+                        <td>
+                            ₹507.63
+                        </td>
+
+                        <td>
+                            HKG, MAC
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td>
+                            1004
+                        </td>
+
+                        <td>
+                            eSIM - Japan -
+                            1 GB/Day
+                        </td>
+
+                        <td>
+                            <span class="badge esim">
+                                eSIM
+                            </span>
+                        </td>
+
+                        <td>
+                            1 GB/day
+                        </td>
+
+                        <td>
+                            7 Days
+                        </td>
+
+                        <td>
+                            ₹507.63
+                        </td>
+
+                        <td>
+                            JPN
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td>
+                            1008
+                        </td>
+
+                        <td>
+                            eSIM - Vietnam -
+                            5 GB/Day
+                        </td>
+
+                        <td>
+                            <span class="badge esim">
+                                eSIM
+                            </span>
+                        </td>
+
+                        <td>
+                            5 GB/day
+                        </td>
+
+                        <td>
+                            20 Days
+                        </td>
+
+                        <td>
+                            ₹507.63
+                        </td>
+
+                        <td>
+                            VNM
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td>
+                            1010
+                        </td>
+
+                        <td>
+                            eSIM - Japan -
+                            2 GB/Day
+                        </td>
+
+                        <td>
+                            <span class="badge esim">
+                                eSIM
+                            </span>
+                        </td>
+
+                        <td>
+                            2 GB/day
+                        </td>
+
+                        <td>
+                            5 Days
+                        </td>
+
+                        <td>
+                            ₹677.12
+                        </td>
+
+                        <td>
+                            JPN
+                        </td>
+
+                    </tr>
+
+
+
+                    <tr>
+
+                        <td>
+                            1024
+                        </td>
+
+                        <td>
+                            Australia -
+                            Unlimited Data
+                        </td>
+
+                        <td>
+                            <span class="badge esim">
+                                eSIM
+                            </span>
+                        </td>
+
+                        <td>
+                            Unlimited
+                        </td>
+
+                        <td>
+                            5 Days
+                        </td>
+
+                        <td>
+                            ₹931.36
+                        </td>
+
+                        <td>
+                            AUS
+                        </td>
+
+                    </tr>
+
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ORDERS ================= -->
+
+        <section id="orders">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span>
+                        ORDER ANALYTICS
+                    </span>
+
+                    <h2>
+                        Order Performance
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="order-grid">
+
+
+                <div class="order-card">
+
+                    <span>
+                        Today's Orders
+                    </span>
+
+                    <h2>
+                        284
+                    </h2>
+
+                    <p class="positive">
+                        ↑ 12.4%
+                    </p>
+
+                </div>
+
+
+                <div class="order-card">
+
+                    <span>
+                        Completed Orders
+                    </span>
+
+                    <h2>
+                        8,102
+                    </h2>
+
+                    <p class="positive">
+                        96.2% completion
+                    </p>
+
+                </div>
+
+
+                <div class="order-card">
+
+                    <span>
+                        Discounts
+                    </span>
+
+                    <h2>
+                        ₹2.8L
+                    </h2>
+
+                    <p>
+                        Total discount
+                    </p>
+
+                </div>
+
+
+                <div class="order-card">
+
+                    <span>
+                        Net Revenue
+                    </span>
+
+                    <h2>
+                        ₹45.8L
+                    </h2>
+
+                    <p class="positive">
+                        ↑ 16.8%
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= DESTINATIONS ================= -->
+
+        <section id="destinations">
+
+            <div class="section-title">
+
+                <div>
+
+                    <span>
+                        GLOBAL COVERAGE
+                    </span>
+
+                    <h2>
+                        Top Destinations
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="destination-grid">
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇯🇵
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Japan
+                        </strong>
+
+                        <small>
+                            JPN
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        18.4%
+                    </strong>
+
+                </div>
+
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇸🇬
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Singapore
+                        </strong>
+
+                        <small>
+                            SGP
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        15.8%
+                    </strong>
+
+                </div>
+
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇺🇸
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            United States
+                        </strong>
+
+                        <small>
+                            USA
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        13.7%
+                    </strong>
+
+                </div>
+
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇬🇧
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            United Kingdom
+                        </strong>
+
+                        <small>
+                            GBR
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        11.2%
+                    </strong>
+
+                </div>
+
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇦🇺
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Australia
+                        </strong>
+
+                        <small>
+                            AUS
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        8.9%
+                    </strong>
+
+                </div>
+
+
+
+                <div class="destination-card">
+
+                    <div class="country">
+                        🇫🇷
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            France
+                        </strong>
+
+                        <small>
+                            FRA
+                        </small>
+
+                    </div>
+
+                    <strong>
+                        7.6%
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <div>
+
+                <strong>
+                    eSIM Analytics Dashboard
+                </strong>
+
+                <span>
+                    © 2026
+                </span>
+
+            </div>
+
+
+            <div>
+
+                Built with HTML,
+                CSS, JavaScript &
+                Chart.js
+
+            </div>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- DATE MODAL -->
+
+<div id="dateModal"
+     class="modal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeDatePicker()">
+
+            ×
+
+        </button>
+
+
+        <h2>
+            Custom Date Range
+        </h2>
+
+        <p>
+            Select the order period
+            you want to analyze.
+        </p>
+
+
+        <label>
+            Start Date
+        </label>
+
+        <input
+            type="date"
+            id="startDate">
+
+
+        <label>
+            End Date
+        </label>
+
+        <input
+            type="date"
+            id="endDate">
+
+
+        <button
+            class="apply-btn"
+            onclick="applyDate()">
+
+            Apply
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
